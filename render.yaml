@@ -6,6 +6,10 @@ services:
     dockerContext: ./backend
     healthCheckPath: /api/health
     envVars:
+      # Set these in the Render dashboard (TiDB Cloud MySQL connection):
+      # SPRING_DATASOURCE_URL=jdbc:mysql://YOUR_TIDB_HOST:4000/YOUR_DATABASE?sslMode=VERIFY_IDENTITY
+      # SPRING_DATASOURCE_USERNAME=YOUR_TIDB_USERNAME
+      # SPRING_DATASOURCE_PASSWORD=YOUR_TIDB_PASSWORD
       - key: PORT
         value: "8080"
       - key: SPRING_DATASOURCE_URL
@@ -15,6 +19,6 @@ services:
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
       - key: JWT_SECRET
-        generateValue: true
+        sync: false
       - key: CORS_ALLOWED_ORIGINS
-        value: http://localhost:5173,https://financial-goal-tracker-frontend-gamma.vercel.app
+        sync: false
