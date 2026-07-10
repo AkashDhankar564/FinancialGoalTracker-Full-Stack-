@@ -11,7 +11,7 @@ services:
       # SPRING_DATASOURCE_USERNAME=YOUR_TIDB_USERNAME
       # SPRING_DATASOURCE_PASSWORD=YOUR_TIDB_PASSWORD
       - key: PORT
-        value: "8080"
+        sync: false
       - key: SPRING_DATASOURCE_URL
         sync: false
       - key: SPRING_DATASOURCE_USERNAME
