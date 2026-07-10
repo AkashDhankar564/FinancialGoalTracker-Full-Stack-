@@ -1,0 +1,11 @@
+backend/target/
+.git
+frontend/
+.mvn
+*.md
+.env
+.env.*
+src/
+pom.xml
+mvnw
+mvnw.cmd

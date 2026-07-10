@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { getUserRole } from '../utils/auth';
+import { API_BASE_URL } from '../api/config';
 
 function Login() {
   const [form, setForm] = useState({ username: '', password: '' });
@@ -12,7 +13,7 @@ function Login() {
   const handleSubmit = async e => {
     e.preventDefault();
     try {
-      const response = await axios.post('https://goal-tracker-latest.onrender.com/api/auth/login', form);
+      const response = await axios.post(`${API_BASE_URL}/api/auth/login`, form);
       localStorage.setItem('token', response.data.token);
 
       window.dispatchEvent(new Event("authChange"));
@@ -20,7 +21,10 @@ function Login() {
       const role = getUserRole();
       navigate(role === 'ADMIN' ? '/admin' : '/dashboard');
     } catch (error) {
-      alert('Invalid credentials');
+      const message = error.code === 'ERR_NETWORK'
+        ? 'Cannot reach the server. The backend may be starting up — try again in a minute.'
+        : 'Invalid credentials';
+      alert(message);
     }
   };
 

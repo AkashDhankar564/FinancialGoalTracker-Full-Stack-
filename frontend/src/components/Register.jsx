@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
-import Header from '../components/Header';
+import { API_BASE_URL } from '../api/config';
 
 function Register() {
   const [form, setForm] = useState({
@@ -25,11 +25,14 @@ function Register() {
         role: form.role
       };
 
-      await axios.post('https://goal-tracker-latest.onrender.com/api/auth/register', payload);
+      await axios.post(`${API_BASE_URL}/api/auth/register`, payload);
       alert('Registration successful! You can now login.');
       navigate('/');
     } catch (error) {
-      alert('Registration failed: ' + (error.response?.data?.message || error.message));
+      const detail = error.response?.data?.message
+        || (typeof error.response?.data === 'string' ? error.response.data : null)
+        || error.message;
+      alert('Registration failed: ' + detail);
     }
   };
 

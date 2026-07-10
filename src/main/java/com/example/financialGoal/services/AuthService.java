@@ -52,8 +52,10 @@ public class AuthService {
         }
 
         Role userRole = roleRepo.findByName(requestedRole);
+        if (userRole == null) {
+            throw new RuntimeException("Role not found: " + requestedRole);
+        }
         user.setRoles(Collections.singleton(userRole));
-
 
         userRepo.save(user);
         return "User registered successfully!";
