@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import Header from './Header';
 import EditGoalModal from './EditGoalModel';
 import ConfirmDeleteModal from './confirmDeleteModal';
 import { Card, Button } from 'react-bootstrap';
+import { API_BASE_URL } from '../api/config';
 
 function Dashboard() {
   const [username, setUsername] = useState('');
@@ -27,7 +27,7 @@ function Dashboard() {
   }, []);
 
   const fetchGoals = async () => {
-    const res = await axios.get('https://goal-tracker-latest.onrender.com/api/goals', {
+    const res = await axios.get(`${API_BASE_URL}/api/goals`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setGoals(res.data);
@@ -39,7 +39,7 @@ function Dashboard() {
 
   const handleSubmit = async e => {
     e.preventDefault();
-    await axios.post('https://goal-tracker-latest.onrender.com/api/goals', form, {
+    await axios.post(`${API_BASE_URL}/api/goals`, form, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setForm({ title: '', targetAmount: '', savedAmount: '' });
@@ -47,14 +47,14 @@ function Dashboard() {
   };
 
   const handleEditSave = async updatedGoal => {
-    await axios.put(`https://goal-tracker-latest.onrender.com/api/goals/${updatedGoal.id}`, updatedGoal, {
+    await axios.put(`${API_BASE_URL}/api/goals/${updatedGoal.id}`, updatedGoal, {
       headers: { Authorization: `Bearer ${token}` }
     });
     fetchGoals();
   };
 
   const handleDeleteConfirm = async () => {
-    await axios.delete(`https://goal-tracker-latest.onrender.com/api/goals/${selectedGoal.id}`, {
+    await axios.delete(`${API_BASE_URL}/api/goals/${selectedGoal.id}`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setShowDelete(false);

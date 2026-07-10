@@ -20,7 +20,17 @@ public class Goal {
     private Double targetAmount;
     private Double savedAmount;
 
+    @Column(updatable = false)
+    private java.time.LocalDateTime createdAt;
+
     @ManyToOne
     @JsonIgnoreProperties("goals")
     private User user;
+
+    @PrePersist
+    protected void onCreate() {
+        if (createdAt == null) {
+            createdAt = java.time.LocalDateTime.now();
+        }
+    }
 }

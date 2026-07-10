@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Card, Button, Badge } from 'react-bootstrap';
+import { API_BASE_URL } from '../api/config';
 
 function AdminDashboard() {
   const [users, setUsers] = useState([]);
@@ -13,13 +14,13 @@ function AdminDashboard() {
     const decoded = JSON.parse(atob(token.split('.')[1]));
     setCurrentAdmin(decoded.sub);
 
-    axios.get('https://goal-tracker-latest.onrender.com/api/admin/users', {
+    axios.get(`${API_BASE_URL}/api/admin/users`, {
       headers: { Authorization: `Bearer ${token}` }
     }).then(res => {
       setUsers(res.data);
     });
 
-    axios.get('https://goal-tracker-latest.onrender.com/api/admin/goals/count', {
+    axios.get(`${API_BASE_URL}/api/admin/goals/count`, {
       headers: { Authorization: `Bearer ${token}` }
     }).then(res => {
       setGoalCount(res.data);
@@ -28,7 +29,7 @@ function AdminDashboard() {
 
   const deleteUser = id => {
     const token = localStorage.getItem('token');
-    axios.delete(`https://goal-tracker-latest.onrender.com/api/admin/users/${id}`, {
+    axios.delete(`${API_BASE_URL}/api/admin/users/${id}`, {
       headers: { Authorization: `Bearer ${token}` }
     }).then(() => {
       setUsers(users.filter(u => u.id !== id));
