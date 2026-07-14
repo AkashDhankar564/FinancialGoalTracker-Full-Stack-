@@ -69,13 +69,30 @@ Expected: `{"status":"UP","service":"financialGoal"}`
 
 ### 5. Frontend (Vercel)
 
-Root directory: `frontend`. Set:
+**Production URL (use this in resumes / portfolios):**
+
+https://financial-goal-tracker-frontend-gamma.vercel.app
+
+Do **not** link to ephemeral deployment URLs like
+`https://financial-goal-tracker-frontend-<hash>.vercel.app` — those expire or require
+Vercel login and show `404: NOT_FOUND` to visitors.
+
+| Vercel setting | Value |
+|----------------|--------|
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+Environment variable:
 
 ```text
-VITE_API_URL=https://YOUR_RENDER_URL
+VITE_API_URL=https://goal-tracker-latest.onrender.com
 ```
 
-No frontend code changes are required for the TiDB migration.
+SPA deep links (`/login`, `/dashboard`, …) rely on `frontend/vercel.json` rewrites.
+After changing `vercel.json`, redeploy on Vercel so production picks up the config.
 
 ## Local development
 
