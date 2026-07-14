@@ -2,6 +2,17 @@
 
 Full-stack app: React (Vercel) + Spring Boot (Render) + **TiDB Cloud Serverless (MySQL-compatible)**.
 
+## Live URLs
+
+| App | URL |
+|-----|-----|
+| Frontend (use this in resumes) | https://financial-goal-tracker-frontend-gamma.vercel.app |
+| Backend | https://goal-tracker-latest.onrender.com |
+
+Do **not** share ephemeral Vercel deployment URLs like
+`https://financial-goal-tracker-frontend-<hash>.vercel.app` — they expire or require
+Vercel login and show `404: NOT_FOUND`.
+
 ## Stack
 
 | Layer | Technology |
@@ -46,7 +57,7 @@ In the Render dashboard for the backend service → **Environment**:
 | `SPRING_DATASOURCE_USERNAME` | `YOUR_TIDB_USERNAME` |
 | `SPRING_DATASOURCE_PASSWORD` | `YOUR_TIDB_PASSWORD` |
 | `JWT_SECRET` | long random secret string |
-| `CORS_ALLOWED_ORIGINS` | `https://your-frontend.vercel.app,http://localhost:5173` |
+| `CORS_ALLOWED_ORIGINS` | `https://financial-goal-tracker-frontend-gamma.vercel.app,http://localhost:5173` |
 | `PORT` | `8080` (Render usually sets this automatically) |
 
 Do **not** commit real credentials. Use `.env.example` as a template only.
@@ -69,14 +80,6 @@ Expected: `{"status":"UP","service":"financialGoal"}`
 
 ### 5. Frontend (Vercel)
 
-**Production URL (use this in resumes / portfolios):**
-
-https://financial-goal-tracker-frontend-gamma.vercel.app
-
-Do **not** link to ephemeral deployment URLs like
-`https://financial-goal-tracker-frontend-<hash>.vercel.app` — those expire or require
-Vercel login and show `404: NOT_FOUND` to visitors.
-
 | Vercel setting | Value |
 |----------------|--------|
 | Root Directory | `frontend` |
@@ -91,7 +94,7 @@ Environment variable:
 VITE_API_URL=https://goal-tracker-latest.onrender.com
 ```
 
-SPA deep links (`/login`, `/dashboard`, …) rely on `frontend/vercel.json` rewrites.
+SPA deep links (`/login`, `/dashboard`, …) rely on `vercel.json` rewrites.
 After changing `vercel.json`, redeploy on Vercel so production picks up the config.
 
 ## Local development
@@ -107,6 +110,14 @@ Option B — Point the backend at TiDB Cloud by exporting the same env vars as R
 ```bash
 cd backend
 ./mvnw spring-boot:run
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
 ## Notes

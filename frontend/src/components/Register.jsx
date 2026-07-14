@@ -27,7 +27,7 @@ function Register() {
 
       await axios.post(`${API_BASE_URL}/api/auth/register`, payload);
       alert('Registration successful! You can now login.');
-      navigate('/');
+      navigate('/login');
     } catch (error) {
       const detail = error.response?.data?.message
         || (typeof error.response?.data === 'string' ? error.response.data : null)
